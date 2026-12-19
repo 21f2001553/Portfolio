@@ -9,7 +9,7 @@ root.classList.add('js');
 
 /* ---------- static content ---------- */
 const CERTS = [["CCAF","Anthropic Claude Certified Architect, Foundations"],["AI-102","Microsoft Azure AI Engineer Associate"],["DP-100","Microsoft Azure Data Scientist Associate"],["AI-900","Microsoft Azure AI Fundamentals"],["AZ-900","Microsoft Azure Fundamentals"],["TF","TensorFlow Developer Certificate"],["DL","Deep Learning Specialization, Coursera"]];
-const ACH = [["Google","Selected for Google ML Bootcamp India"],["IEEE","Conference author, 2 publications"],["AWS","AWS Machine Learning Scholar"],["JEE","Qualified JEE Main and JEE Advanced"],["Fabric","Microsoft Fabric Hackathon 2026, Special Mention"],["WISER","Phase 2, Amaravati Quantum Valley program"],["Fencing","State-level bronze medalist"]];
+const ACH = [["Google","Selected for Google ML Bootcamp India"],["IEEE","Conference author, 2 publications"],["AWS","AWS Machine Learning Scholar"],["JEE","JEE Main 96+ percentile, JEE Advanced rank ~3,000"],["Fabric","Microsoft Fabric Hackathon 2026, Special Mention"],["WISER","Phase 2, Amaravati Quantum Valley program"],["Fencing","State-level bronze medalist"]];
 const ICONS = ['<path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/>','<path d="M4 6h10l6 6-6 6H4"/><path d="M4 12h12"/>','<path d="M5 12l4 4 10-10"/>','<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>','<rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/>','<path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-1 9z"/>','<circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(-60 12 12)"/>'];
 $('#certs').innerHTML = CERTS.map(c => `<div class="ci"><b>${esc(c[0])}</b><span>${esc(c[1])}</span></div>`).join('');
 $('#ach').innerHTML = ACH.map(c => `<div class="ci a"><b>${esc(c[0])}</b><span>${esc(c[1])}</span></div>`).join('');
@@ -44,7 +44,7 @@ sel.innerHTML = LANGS.map(l => `<option value="${l[0]}">${esc(l[1])}</option>`).
 function renderJobs(){
   const J = T[lang] && T[lang].jobs;
   $('#tl').innerHTML = '<i class="fill" id="tlf"></i>' + JOBS_EN.map((j,i) => {
-    const role = J ? J[i][0] : j.role, b = J ? J[i][1] : j.b;
+    const t = J && J[i], role = t ? t[0] : j.role, b = t ? t[1] : j.b;
     return `<div class="job rv in${j.now?' now':''}"><div><div class="when">${esc(j.when)}</div><div class="co">${esc(j.co)}</div><div class="where">${esc(j.where)}</div></div>
     <div class="jr"><h3>${esc(role)}</h3><ul>${b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`;
   }).join('');
