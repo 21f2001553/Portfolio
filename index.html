@@ -269,6 +269,24 @@ main{position:relative;z-index:1}
 #toast.on{transform:translate(-50%,0)}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv:not(.in){opacity:1;transform:none}#intro{display:none}}
+.gh{margin-top:56px}.gh h3{font-size:24px}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:190px;gap:12px;margin-top:22px}
+.gal figure{position:relative;margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.gal figure.w{grid-column:span 2;grid-row:span 2}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.gal figure:hover img{transform:scale(1.05)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;color:#fff;font-size:13.5px;background:linear-gradient(transparent,rgba(5,12,22,.85))}
+@media(max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px}}
+.post img{max-width:none;width:calc(100% + 44px);margin:-22px -22px 4px;aspect-ratio:16/9;object-fit:cover;border-radius:20px 20px 0 0}
+.posts{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+@media(max-width:900px){.posts{grid-template-columns:minmax(0,1fr)!important}}
+.rsg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+@media(max-width:900px){.rsg{grid-template-columns:minmax(0,1fr)}}
+.rc{padding:24px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.rc i{font:700 13px var(--fd);font-style:normal;padding:6px 10px;border-radius:9px;background:var(--orgd);color:#fff}
+.rc p{color:var(--mute);font-size:15px;margin-bottom:6px}.rc .btn{margin-top:auto}
+.post .st{display:grid;gap:8px;margin:6px 0 4px}.post .st div{display:flex;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font-size:14.5px}.post .st b{font:700 14px var(--fd);color:var(--orgd);min-width:40px}
+.off{opacity:.55;pointer-events:none}
 </style>
 </head>
 <body>
@@ -302,7 +320,7 @@ main{position:relative;z-index:1}
         <svg id="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
         <svg id="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="display:none"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
       </button>
-      <a class="btn pri sm hide" href="Visist_Tallam_Resume.pdf" target="_blank" rel="noopener" download data-dl data-i="resume">Resume</a>
+      <a class="btn pri sm hide" href="#resumes" data-i="resume">Resume</a>
       <button class="ib" id="burger" type="button" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
@@ -317,7 +335,7 @@ main{position:relative;z-index:1}
       <div class="role"><span data-i="role1">AI &amp;</span><b data-i="role2">Data Engineer</b></div>
       <p class="typed"><span id="typed" data-i="lead">I build data pipelines that turn messy PDFs, websites and business documents into clean, validated data that teams can trust.</span></p>
       <div class="ctas">
-        <a class="btn pri mag" href="Visist_Tallam_Resume.pdf" target="_blank" rel="noopener" download data-dl>
+        <a class="btn pri mag" href="#resumes">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg><span data-i="cta1">Download resume</span></a>
         <a class="btn sec mag" href="#projects"><span data-i="cta2">See my work</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-5-5l5 5-5 5"/></svg></a>
       </div>
@@ -437,6 +455,8 @@ main{position:relative;z-index:1}
     <p class="sub" data-i="journeyP">From my first Azure certificate in 2022 to launching my own products in 2026, as shared with 3,600+ people on LinkedIn.</p></div>
     <div class="yrs" id="yrs"></div>
     <div class="posts" id="posts"></div>
+    <div class="rv gh"><h3 data-i="galH">Moments from the journey</h3><p class="sub" data-i="galP">Leading the intern team at GeoDisha, building at the Microsoft Fabric Hackathon, and volunteering at DevFest Hyderabad.</p></div>
+    <div class="gal" id="gal"></div>
     <div class="ctas" style="margin-top:28px"><a class="btn sec sm" href="https://www.linkedin.com/in/visist-tallam/recent-activity/all/" target="_blank" rel="noopener"><span data-i="morePosts">Read more on LinkedIn</span></a></div>
   </div>
 </section>
@@ -453,6 +473,19 @@ main{position:relative;z-index:1}
   </div>
 </section>
 
+<section class="band rs" id="resumes">
+  <div class="wrap">
+    <div class="rv"><div class="lbl" data-i="nRes">Resumes</div>
+    <h2 data-i="resH">Pick the resume that fits the role</h2>
+    <p class="sub" data-i="resP">Three focused versions, each one page and ATS friendly.</p></div>
+    <div class="rsg">
+      <article class="rc card rv"><i>AI</i><h3 data-i="r1">AI &amp; Data Engineering</h3><p data-i="r1p">Pipelines, document AI, NLP and LLM work.</p><a class="btn pri sm" href="resumes/Visist_Tallam_Resume_AI_Data.pdf" target="_blank" rel="noopener" download data-dl><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg><span data-i="cta1">Download resume</span></a></article>
+      <article class="rc card rv"><i>FDE</i><h3 data-i="r2">Forward Deployed Engineer</h3><p data-i="r2p">Customer-facing builds, shipping AI into real workflows.</p><span class="btn sec sm off" data-i="soon">Coming soon</span></article>
+      <article class="rc card rv"><i>SDE</i><h3 data-i="r3">Software &amp; General</h3><p data-i="r3p">Full-stack products, APIs and general engineering roles.</p><span class="btn sec sm off" data-i="soon">Coming soon</span></article>
+    </div>
+  </div>
+</section>
+
 <section class="band contact" id="contact">
   <div class="wrap">
     <div class="cbox rv">
@@ -464,15 +497,16 @@ main{position:relative;z-index:1}
         <a href="mailto:visist.tallam@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5L12 13l8.5-6.5"/></svg>visist.tallam@gmail.com</a>
         <a href="https://www.linkedin.com/in/visist-tallam" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-4.9c0-1.17-.02-2.68-1.63-2.68-1.64 0-1.89 1.28-1.89 2.6V21h-4z"/></svg>LinkedIn</a>
         <a href="https://github.com/21f2001553" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>GitHub</a>
-        <a href="Visist_Tallam_Resume.pdf" target="_blank" rel="noopener" download data-dl style="background:#ff7a1a;color:#1a0d00;border-color:#ff7a1a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg><span data-i="cta1">Download resume</span></a>
+        <a href="#resumes" style="background:#ff7a1a;color:#1a0d00;border-color:#ff7a1a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg><span data-i="cta1">Download resume</span></a>
       </div>
     </div>
   </div>
 </section>
 </main>
-<footer><span>© 2026 Visist Tallam · <span data-i="base">Hyderabad, Telangana</span></span><span><a href="v2/" style="color:var(--skyd);margin-right:16px">Version 2</a><button type="button" id="replay" data-i="replay">Replay intro</button></span></footer>
+<footer><span>© 2026 Visist Tallam · <span data-i="base">Hyderabad, Telangana</span></span><span><a href="v1/" style="color:var(--skyd);margin-right:16px">Version 1</a><button type="button" id="replay" data-i="replay">Replay intro</button></span></footer>
 <div id="toast" role="status"></div>
 <script src="i18n.js"></script>
+<script src="v2.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

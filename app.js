@@ -20,13 +20,16 @@ const YEARS = [
   ['2025', [['Microsoft Azure AI Engineer Associate (AI-102)'],['AI Engineer intern, Ominaya: TradeFlow AI'],['WISER Amaravati Quantum Valley: one of 3,000 learners picked for Phase 2',1]]],
   ['2026', [['Full-time AI Data Engineer & team lead at GeoDisha, training 17+ interns',1],['Microsoft Fabric Hackathon: Special Mention, 30 finalists from 300+ teams',1],['Anthropic Claude Certified Architect, Foundations'],['DevFest Hyderabad: attendee and Logitech-team volunteer'],['Launched Yaad Karo; building AlignIQ',1],['BS Data Science, IIT Madras']]]
 ];
+const P = window.P || '';
 const POSTS = [
-  ['Microsoft Fabric Hackathon 2026','Team Fabric Innovators used Microsoft Fabric and Ontology for cinema-advertising audience targeting, and earned a Special Mention among 30 finalists.','2,291 impressions'],
-  ['From intern to team lead at GeoDisha','A full-time role, ownership of real data engineering work, and guiding a team of interns on data collection, extraction and intelligence.','3,042 impressions'],
-  ['Five years, five certifications','AZ-900 in 2022 to Anthropic’s Claude Certified Architect in 2026: cloud, then ML, then AI engineering, then agentic AI architecture.','508 impressions']
+  ['From intern to team lead at GeoDisha','Moved into a full-time role and took ownership: guiding a team of interns on data collection, extraction and intelligence, and turning ideas into execution together.','3,042 impressions',P+'img/g/geo-team.webp','The GeoDisha data team'],
+  ['Microsoft Fabric Hackathon 2026','Team Fabric Innovators used Microsoft Fabric and Ontology for cinema-advertising audience targeting, and earned a Special Mention among 30 finalists from 300+ teams.','2,291 impressions',P+'img/g/fab-team.webp','Team Fabric Innovators'],
+  ['DevFest Hyderabad 2026','Attended and volunteered with the Logitech team at one of India\'s largest developer festivals, with 3,000+ attendees and a Google keynote.','LinkedIn post',P+'img/g/devfest.webp','At DevFest Hyderabad'],
+  ['Five years, five certifications','AZ-900 in 2022 to Anthropic\u2019s Claude Certified Architect in 2026: cloud, then ML, then AI engineering, then agentic AI architecture. Also selected for WISER Phase 2 in quantum computing.','508 impressions',null,null,[['2022','AZ-900 Azure Fundamentals'],['2023','AI-900 Azure AI Fundamentals'],['2024','DP-100 Azure Data Scientist'],['2025','AI-102 Azure AI Engineer'],['2026','Claude Certified Architect']]]
 ];
-$('#yrs').innerHTML = YEARS.map(([y, it]) => `<div class="yr rv"><b>${y}</b><ul>${it.map(([t,k]) => `<li${k?' class="k"':''}>${esc(t)}</li>`).join('')}</ul></div>`).join('');
-$('#posts').innerHTML = POSTS.map(([h,p,n]) => `<article class="post card tilt rv"><div class="m"><i>in</i>LinkedIn post</div><h3>${esc(h)}</h3><p>${esc(p)}</p><span class="n">${esc(n)}</span></article>`).join('');
+const GAL = [['geo-lead.webp','Leading the GeoDisha intern team','w'],['geo-desk.webp','Data collection and extraction sprint'],['fab-mentor.webp','Fabric Hackathon with mentors'],['fab-room.webp','Hackathon floor, Microsoft Hyderabad'],['fab-group.webp','30 finalist teams, Fabric Hackathon']];
+$('#gal').innerHTML = GAL.map(([f,c,w]) => `<figure class="rv${w?' w':''}"><img src="${P}img/g/${f}" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('');
+$('#posts').innerHTML = POSTS.map(([h,p,n,im,alt,st]) => `<article class="post card tilt rv">${im?`<img src="${im}" alt="${esc(alt)}" loading="lazy">`:''}<div class="m"><i>in</i>LinkedIn post</div><h3>${esc(h)}</h3><p>${esc(p)}</p>${st?`<div class="st">${st.map(([y,t])=>`<div><b>${y}</b>${esc(t)}</div>`).join('')}</div>`:''}<span class="n">${esc(n)}</span></article>`).join('');
 const mqItems = ["Python","SQL","PostgreSQL","ETL","Data pipelines","spaCy","scikit-learn","TensorFlow","LayoutLM","Hugging Face","OCR","NLP","LLMs","FastAPI","Flask","Next.js","Azure","Docker","Git","Grafana"];
 $('#mq').innerHTML = [...mqItems, ...mqItems].map(s => `<span>${esc(s)}</span>`).join('');
 
@@ -170,7 +173,7 @@ $$('[data-dl]').forEach(a => a.addEventListener('click', async e => {
   e.preventDefault();
   try {
     const blob = await (await fetch(a.getAttribute('href'))).blob();
-    await dl.save({filename:'Visist_Tallam_Resume.pdf', data:blob});
+    await dl.save({filename:a.getAttribute('href').split('/').pop(), data:blob});
   } catch (err) {
     if (err && err.code === 'declined') return;
     if (err && err.code === 'host_unavailable') return toast('Open this page in a browser to save the resume.');
