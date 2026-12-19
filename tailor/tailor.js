@@ -55,10 +55,12 @@ const S = {
   nb: +(localStorage.getItem(LS("nb")) || 3),
   np: +(localStorage.getItem(LS("np")) || 3),
   secs: JSON.parse(localStorage.getItem(LS("secs")) || '{"summary":1,"skills":1,"experience":1,"projects":1,"publications":1,"education":1,"certifications":1,"achievements":1}'),
-  hidden: new Set(), extra: [], jdTerms: [], view: null
+  hidden: new Set(), autoOff: new Set(), skillCap: 99, extra: [], jdTerms: [], view: null
 };
+S.pref = { nb: S.nb, np: S.np };
 const SECS = [["summary","Summary"],["skills","Skills"],["experience","Experience"],["projects","Projects"],["publications","Publications"],["education","Education"],["certifications","Certifications"],["achievements","Achievements"]];
-const COLORS = ["#1f6fb2","#0f766e","#d95c00","#6d28d9","#be123c","#1f2937"];
+const COLORS = ["#1f6fb2","#0f766e","#d95c00","#6d28d9","#be123c","#a37b2c","#0e7490","#1f2937"];
+const TPLS = [["modern","Modern","Clean, accent top bar"],["executive","Executive","Dark header band"],["classic","Classic","Serif, black and white"],["elegant","Elegant","Serif, centred"],["minimal","Minimal","Airy and light"],["timeline","Timeline","Dots down your career"],["bold","Bold","Big name, solid labels"],["sidebar","Sidebar","Headings in a side rail"],["corporate","Corporate","Split header"],["tech","Tech","Monospace, for dev roles"]];
 const MODELS = { gemini: "gemini-flash-latest", claude: "claude-sonnet-5-5" };
 
 /* ---------- helpers ---------- */
@@ -107,7 +109,8 @@ function tailorKeywords(jd) {
   const score = s => hits(s, terms).s;
 
   // skills: matched items first inside each group, groups by relevance; leadership last unless asked for
-  r.skills.forEach(g => { g.items = g.items.map((x, i) => ({ x, i, s: score(x) })).sort((a, b) => b.s - a.s || a.i - b.i).map(o => o.x); g._s = score(g.group + " " + g.items.join(" ")) + (g.group === "Leadership" ? (fam.soft >= 4 ? 0 : -99) : 0); });
+  r.skills.forEach(g => { g.items = g.items.map((x, i) => ({ x, i, s: score(x) })).sort((a, b) => b.s - a.s || a.i - b.i).map(o => o.x); const soft = /leader|deliver/i.test(g.group); g._s = score(g.group + " " + g.items.join(" ")) - (soft ? 0.5 : 0); if (soft && fam.soft < 4) g._drop = 1; });
+  r.skills = r.skills.filter(g => !g._drop);
   r.skills.forEach(g => { if (g._s <= 0 && g.items.length > 6) g.items = g.items.slice(0, 6); });
   r.skills = r.skills.map((g, i) => ({ g, i })).sort((a, b) => b.g._s - a.g._s || a.i - b.i).map(o => o.g);
 
@@ -220,20 +223,20 @@ function mark(s) {
 const E = 'contenteditable="true" spellcheck="true"';
 function hideBtn(id) { return `<button class="hide-btn" data-hide="${id}" title="Hide this from the resume" aria-label="Hide">×</button>`; }
 function render() {
-  const r = S.view || MASTER, c = r.contact, on = k => S.secs[k] && !S.hidden.has("sec:" + k);
-  const skills = r.skills.map(g => ({ ...g })); if (S.extra.length) skills.push({ group: "Additional", items: S.extra });
-  let h = `<h1 class="r-name" ${E}>${esc(r.name)}</h1><div class="r-head" ${E}>${esc(r.headline)}</div>
-  <div class="r-contact"><span ${E}>${esc(c.location)}</span><span ${E}>${esc(c.phone)}</span><span><a href="mailto:${esc(c.email)}" ${E}>${esc(c.email)}</a></span><span><a href="https://${esc(c.linkedin)}" ${E}>${esc(c.linkedin)}</a></span><span><a href="https://${esc(c.github)}" ${E}>${esc(c.github)}</a></span></div>`;
+  const r = S.view || MASTER, c = r.contact, on = k => S.secs[k] && !S.hidden.has("sec:" + k) && !S.autoOff.has(k);
+  const skills = r.skills.filter(g => S.view || !/leader|deliver/i.test(g.group)).map(g => ({ ...g, items: g.items.slice(0, S.skillCap) })); if (S.extra.length) skills.push({ group: "Additional", items: S.extra });
+  let h = `<header class="r-hdr"><h1 class="r-name" ${E}>${esc(r.name)}</h1><div class="r-head" ${E}>${esc(r.headline)}</div>
+  <div class="r-contact"><span ${E}>${esc(c.location)}</span>${c.phone ? `<span ${E}>${esc(c.phone)}</span>` : ""}<span><a href="mailto:${esc(c.email)}" ${E}>${esc(c.email)}</a></span><span><a href="https://${esc(c.linkedin)}" ${E}>${esc(c.linkedin)}</a></span><span><a href="https://${esc(c.github)}" ${E}>${esc(c.github)}</a></span></div></header>`;
   const sec = (k, title, body) => on(k) ? `<section class="r-sec" data-sec="${k}">${hideBtn("sec:" + k)}<h3>${title}</h3>${body}</section>` : "";
   h += sec("summary", "Summary", `<p class="r-sum" ${E}>${mark(r.summary)}</p>`);
   h += sec("skills", "Skills", `<div class="r-skills">${skills.map(g => `<div ${E}><b>${esc(g.group)}:</b> ${g.items.map(mark).join(", ")}</div>`).join("")}</div>`);
   h += sec("experience", "Experience", r.experience.map((e, i) => S.hidden.has("exp:" + i) ? "" : `<div class="r-item">${hideBtn("exp:" + i)}
     <div class="r-top"><span ${E}><b>${esc(e.role)}</b><span class="r-org"> · ${esc(e.org)}, ${esc(e.location)}</span></span><span class="d" ${E}>${esc(e.dates)}</span></div>
-    <ul ${E}>${e.bullets.slice(0, e._s !== undefined && e._s < 2 ? Math.max(1, S.nb - 1) : S.nb).map(b => `<li>${mark(b)}</li>`).join("")}</ul></div>`).join(""));
+    <ul ${E}>${e.bullets.slice(0, e.tags.length === 1 && e.tags[0] === "lead" && !(S.view && S.jdTerms.some(t => t.f === "soft" && t.w > 1)) ? 1 : e._s !== undefined && e._s < 2 ? Math.max(1, S.nb - 1) : S.nb).map(b => `<li>${mark(b)}</li>`).join("")}</ul></div>`).join(""));
   const projs = r.projects.map((p, i) => ({ p, i })).filter(o => !S.hidden.has("prj:" + o.p.name)).slice(0, S.np);
   if (projs.length) h += sec("projects", "Projects", projs.map(({ p }) => `<div class="r-item">${hideBtn("prj:" + p.name)}
     <div class="r-top"><span><b ${E}>${esc(p.name)}</b> <span class="r-tech" ${E}>| ${mark(p.tech)}</span></span></div>
-    <ul ${E}>${p.bullets.slice(0, S.nb >= 3 ? 2 : 1).map(b => `<li>${mark(b)}</li>`).join("")}</ul></div>`).join(""));
+    <ul ${E}>${p.bullets.slice(0, S.nb >= 4 ? 2 : 1).map(b => `<li>${mark(b)}</li>`).join("")}</ul></div>`).join(""));
   h += sec("publications", "Publications", `<ul class="r-list" ${E}>${r.publications.map(p => `<li><b>${esc(p.title)}</b> · ${esc(p.venue)}</li>`).join("")}</ul>`);
   h += sec("education", "Education", r.education.map(e => `<div class="r-top r-edu"><span ${E}><b>${esc(e.degree)}</b>, ${esc(e.school)}</span><span class="d" ${E}>${esc(e.dates)}</span></div>`).join(""));
   const certs = on("certifications") ? `<section class="r-sec" data-sec="certifications">${hideBtn("sec:certifications")}<h3>Certifications</h3><p class="r-inl" ${E}>${r.certifications.map(mark).join('<i> · </i>')}</p></section>` : "";
@@ -243,17 +246,33 @@ function render() {
   page.className = "page " + S.tpl + ($("#hl").checked ? "" : " nohl");
   page.style.setProperty("--ac", S.tpl === "classic" ? "#111" : S.ac);
   page.innerHTML = h + '<div class="pagebreak" hidden><span>Page 2 starts here</span></div>';
-  fit();
+  fit(); thumbs(h);
 }
+let thumbT;
+function thumbs(h) {
+  clearTimeout(thumbT);
+  thumbT = setTimeout(() => {
+    const k = 112 / $("#page").offsetWidth;
+    $("#gallery").querySelectorAll(".tcard").forEach(b => {
+      const id = b.dataset.tpl, box = b.querySelector(".tthumb");
+      box.innerHTML = `<div class="page ${id} nohl" style="--ac:${id === "classic" ? "#111" : S.ac};transform:scale(${k})">${h.replace(/ contenteditable="true" spellcheck="true"/g, "")}</div>`;
+      b.setAttribute("aria-checked", id === S.tpl);
+    });
+  }, 120);
+}
+function pickTpl(id) { S.tpl = id; localStorage.setItem(LS("tpl"), id); autoFit(); document.fonts?.ready.then(() => setTimeout(autoFit, 50)); }
 function over() { const p = $("#page"); p.style.transform = "none"; const o = p.scrollHeight > p.offsetWidth * 297 / 210 + 2; fit(); return o; }
 function autoFit() {
+  // start from the layout you chose, then trim only as much as one page needs
+  S.nb = S.pref.nb; S.np = S.pref.np; S.skillCap = 99; S.autoOff.clear(); render();
   let n = 0;
-  while (over() && n < 8) {
-    if (S.np > 2) S.np--; else if (S.nb > 2) S.nb--; else if (S.secs.achievements) S.secs.achievements = 0; else if (S.np > 1) S.np--; else if (S.secs.publications) S.secs.publications = 0; else break;
+  while (over() && n < 10) {
+    if (S.np > 2) S.np--; else if (S.nb > 3) S.nb--; else if (S.skillCap > 7) S.skillCap = 7; else if (S.nb > 2) S.nb--; else if (S.secs.achievements && !S.autoOff.has("achievements")) S.autoOff.add("achievements");
+    else if (S.np > 1) S.np--; else if (S.secs.publications && !S.autoOff.has("publications")) S.autoOff.add("publications"); else break;
     n++; render();
   }
-  ["nb", "np"].forEach(k => { $("#" + k).value = S[k]; $("#" + k + "v").textContent = S[k]; });
-  document.querySelectorAll("[data-s]").forEach(cb => cb.checked = !!S.secs[cb.dataset.s]);
+  ["nb", "np"].forEach(k => { $("#" + k).value = S[k]; $("#" + k + "v").textContent = S[k] + (S[k] < S.pref[k] ? " (trimmed to fit 1 page)" : ""); });
+  document.querySelectorAll("[data-s]").forEach(cb => cb.checked = !!S.secs[cb.dataset.s] && !S.autoOff.has(cb.dataset.s));
   return n ? " Trimmed a little to fit one page (see Look & layout)." : "";
 }
 function fit() {
@@ -343,23 +362,24 @@ $("#prov").value = localStorage.getItem(LS("prov")) || "gemini"; $("#prov").onch
 $("#model").onchange = () => localStorage.setItem(LS("model." + $("#prov").value), $("#model").value.trim());
 $("#key").onchange = saveKey; $("#remember").onchange = saveKey;
 $("#go").onclick = tailor;
-$("#reset").onclick = () => { S.view = null; S.jdTerms = []; S.hidden.clear(); S.extra = []; $("#role").value = ""; $("#company").value = ""; render(); report(); status("Back to your master resume."); };
+$("#reset").onclick = () => { S.view = null; S.jdTerms = []; S.hidden.clear(); S.extra = []; $("#role").value = ""; $("#company").value = ""; autoFit(); report(); status("Back to your master resume."); };
 $("#pdf").onclick = download;
 $("#hl").onchange = () => $("#page").classList.toggle("nohl", !$("#hl").checked);
-document.querySelectorAll("[data-tpl]").forEach(b => b.onclick = () => { S.tpl = b.dataset.tpl; localStorage.setItem(LS("tpl"), S.tpl); document.querySelectorAll("[data-tpl]").forEach(x => x.setAttribute("aria-pressed", x === b)); render(); });
-document.querySelectorAll("[data-tpl]").forEach(x => x.setAttribute("aria-pressed", x.dataset.tpl === S.tpl));
+if (!TPLS.some(x => x[0] === S.tpl)) S.tpl = "modern";
+$("#gallery").innerHTML = TPLS.map(([id, n, d]) => `<button class="tcard" role="radio" data-tpl="${id}" aria-checked="${id === S.tpl}"><div class="tthumb" inert></div><span>${n}</span><small>${d}</small></button>`).join("");
+$("#gallery").onclick = e => { const b = e.target.closest(".tcard"); if (b) pickTpl(b.dataset.tpl); };
 $("#sw").innerHTML = COLORS.map(c => `<button style="background:${c}" data-c="${c}" aria-label="Accent ${c}" aria-pressed="${c === S.ac}"></button>`).join("");
 $("#sw").onclick = e => { const c = e.target.dataset?.c; if (!c) return; S.ac = c; localStorage.setItem(LS("ac"), c); $("#sw").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.c === c)); render(); };
-const rng = (id, key) => { const el = $("#" + id); el.value = S[key]; $("#" + id + "v").textContent = S[key]; el.oninput = () => { S[key] = +el.value; $("#" + id + "v").textContent = el.value; localStorage.setItem(LS(key), el.value); render(); }; };
+const rng = (id, key) => { const el = $("#" + id); el.value = S[key]; $("#" + id + "v").textContent = S[key]; el.oninput = () => { S[key] = S.pref[key] = +el.value; $("#" + id + "v").textContent = el.value; localStorage.setItem(LS(key), el.value); render(); }; };
 rng("nb", "nb"); rng("np", "np");
 $("#secs").innerHTML = SECS.map(([k, n]) => `<label class="ck"><input type="checkbox" data-s="${k}" ${S.secs[k] ? "checked" : ""}> ${n}</label>`).join("");
-$("#secs").onchange = e => { const k = e.target.dataset.s; S.secs[k] = e.target.checked ? 1 : 0; S.hidden.delete("sec:" + k); localStorage.setItem(LS("secs"), JSON.stringify(S.secs)); render(); };
+$("#secs").onchange = e => { const k = e.target.dataset.s; S.secs[k] = e.target.checked ? 1 : 0; S.hidden.delete("sec:" + k); S.autoOff.delete(k); localStorage.setItem(LS("secs"), JSON.stringify(S.secs)); render(); };
 $("#page").addEventListener("click", e => { const b = e.target.closest("[data-hide]"); if (!b) return; const id = b.dataset.hide; if (id.startsWith("sec:")) { const k = id.slice(4); S.secs[k] = 0; const cb = document.querySelector(`[data-s="${k}"]`); if (cb) cb.checked = false; } else S.hidden.add(id); render(); });
 $("#miss").addEventListener("click", e => { const b = e.target.closest("[data-add]"); if (!b) return; S.extra.push(b.dataset.add); render(); report(); });
 $("#page").addEventListener("input", () => requestAnimationFrame(fit));
 addEventListener("resize", fit);
 $("#jd").value = localStorage.getItem(LS("jd")) || "";
 setMode(S.mode);
-document.fonts?.ready.then(fit);
 render();
+document.fonts?.ready.then(autoFit);
 })();

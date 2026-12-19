@@ -4,84 +4,88 @@ window.RESUME = {
   name: "Visist Tallam",
   headline: "AI & Data Engineer",
   contact: {
-    phone: "+91 63010 56151",
     email: "visist.tallam@gmail.com",
     linkedin: "linkedin.com/in/visist-tallam",
     github: "github.com/21f2001553",
     portfolio: "21f2001553.github.io/portfolio",
     location: "Hyderabad, India"
   },
-  summary: "AI & Data Engineer with hands-on experience building Python data pipelines, machine learning and NLP workflows, document intelligence and LLM-powered automation. Experienced in extracting and validating structured data from PDFs, websites and business documents, building OCR and LayoutLM workflows, and shipping REST APIs with FastAPI and Next.js. Published IEEE research on machine learning for stock-market prediction. BS in Data Science and Applications from IIT Madras.",
+  summary: "AI and Data Engineer who turns messy PDFs, websites and business documents into clean, validated data with Python pipelines, NLP/NER models, OCR and LayoutLM document intelligence and LLM automation. Full-time team lead training 17+ interns. IIT Madras BS in Data Science, 2 IEEE publications, Google ML Bootcamp India alumnus, 7 AI and cloud certifications.",
   skills: [
-    { group: "Languages & Databases", items: ["Python", "SQL", "PostgreSQL"] },
-    { group: "Data Engineering", items: ["Data Pipelines", "ETL", "Data Collection", "Data Transformation", "Data Integration", "Information Extraction"] },
-    { group: "Data Quality & Analytics", items: ["Data Cleaning", "Data Validation", "Data Quality", "Data Processing"] },
-    { group: "AI / Machine Learning", items: ["Machine Learning", "NLP", "Named Entity Recognition", "LLMs", "Generative AI", "OCR", "LayoutLM", "Hugging Face", "spaCy", "scikit-learn", "TensorFlow", "Pose Estimation"] },
-    { group: "Backend & Web", items: ["FastAPI", "Flask", "REST APIs", "Next.js", "React Native", "Expo", "Cloudflare Workers"] },
-    { group: "Cloud & Tools", items: ["Azure", "Docker", "Git", "Grafana", "Vercel"] },
-    { group: "Leadership", items: ["Team Leadership", "Mentoring", "Stakeholder Communication", "Project Coordination"] }
+    { group: "Languages & Data", items: ["Python", "SQL", "PostgreSQL", "JavaScript", "Pandas", "NumPy"] },
+    { group: "Data Engineering", items: ["Data Pipelines", "ETL", "Data Collection", "Data Transformation", "Data Integration", "Information Extraction", "Web and PDF Extraction"] },
+    { group: "Data Quality", items: ["Data Cleaning", "Data Validation", "Data Quality Checks", "Data Processing", "Monitoring"] },
+    { group: "Machine Learning & NLP", items: ["Machine Learning", "NLP", "Named Entity Recognition", "Classification", "OCR", "LayoutLM", "Hugging Face Transformers", "spaCy", "scikit-learn", "TensorFlow", "Pose Estimation"] },
+    { group: "GenAI & LLMs", items: ["LLM Applications", "Generative AI", "Prompt Engineering", "Claude", "LLM-based Extraction"] },
+    { group: "Backend & Web", items: ["FastAPI", "Flask", "REST APIs", "Next.js", "React", "React Native (Expo)", "HTML", "CSS", "Cloudflare Workers", "Authentication & RBAC"] },
+    { group: "Cloud & DevOps", items: ["Azure", "Docker", "Git", "GitHub", "Vercel", "Grafana"] },
+    { group: "Leadership & Delivery", items: ["Team Leadership", "Mentoring", "Stakeholder Communication", "Requirement Discovery", "Onboarding & Training"] }
   ],
   experience: [
     {
       role: "AI Data Engineer & Team Lead", org: "Geodisha.AI", location: "Hyderabad", dates: "Jan 2026 – Present", tags: ["data", "ai", "lead"],
       bullets: [
-        "Built and maintained scalable data pipelines that collect and extract structured information from educational PDFs, websites and government data sources.",
-        "Developed Python data processing and validation workflows that improved data accuracy, consistency and quality.",
-        "Fine-tuned classification and Named Entity Recognition (NER) models with spaCy and scikit-learn to automate data extraction and categorization.",
-        "Established data quality checks and coordinated validation across large-scale datasets.",
-        "Led and coordinated 20+ interns and validation associates across data collection, quality assurance and workflow execution, training 17+ of them."
+        "Build and maintain scalable Python pipelines extracting structured data from educational PDFs, websites and government sources.",
+        "Fine-tuned spaCy and scikit-learn classification and NER models to automate extraction and categorization.",
+        "Designed validation and quality checks that improved accuracy and consistency across large-scale datasets.",
+        "Grew from intern to full-time team lead: train 17+ interns and coordinate 20+ interns and validation associates.",
+        "Own the workflow end to end, from source discovery and extraction to QA sign-off."
       ]
     },
     {
-      role: "AI Engineer | Full-Stack Developer Intern", org: "Ominaya Technologies", location: "Mysore", dates: "Apr 2025 – Jul 2026", tags: ["ai", "web"],
+      role: "AI Engineer | Full-Stack Developer Intern", org: "Ominaya Technologies", location: "Mysore", dates: "Apr 2025 – Jul 2025", tags: ["ai", "web"],
       bullets: [
-        "Developed AI document intelligence solutions using LayoutLM, Hugging Face, OCR and NLP for Bills of Entry, invoices and trade documents.",
-        "Built end-to-end pipelines that extract, validate and transform document data into structured JSON for customs and logistics workflows.",
-        "Designed and integrated REST APIs with FastAPI and Next.js to support scalable document automation platforms."
-      ]
-    },
-    {
-      role: "Regional Coordinator – Andhra Pradesh & Telangana", org: "IIT Madras (Kanha House)", location: "Hybrid", dates: "Oct 2024 – Jul 2025", tags: ["lead"],
-      bullets: [
-        "Led learner engagement and onboarding across Andhra Pradesh and Telangana for the IIT Madras BS program.",
-        "Organized mentorship sessions, networking events and community activities that raised learner participation.",
-        "Worked with student leadership teams and stakeholders on communication, outreach and academic support."
+        "Built TradeFlow AI: LayoutLM, Hugging Face, OCR and NLP document intelligence for Bills of Entry, invoices and trade documents.",
+        "Built pipelines that turn documents into validated, structured JSON for customs and logistics workflows.",
+        "Designed and integrated REST APIs with FastAPI and a Next.js front end for the document automation platform."
       ]
     },
     {
       role: "AI Data Engineer Intern", org: "MindGraph Technology", location: "Hyderabad", dates: "Oct 2024 – Mar 2025", tags: ["data", "ai"],
       bullets: [
-        "Developed AI data pipelines to classify and extract information from semi-structured business documents.",
-        "Combined document parsing, NLP, regex and NER to improve document categorization and data mapping accuracy.",
-        "Streamlined extraction and validation workflows and improved labeling quality across large document datasets used by downstream ML systems."
+        "Built pipelines to classify and extract data from semi-structured business documents using parsing, NLP, regex and NER.",
+        "Improved data-mapping accuracy and labeling quality across large document datasets used by downstream ML systems."
+      ]
+    },
+    {
+      role: "Regional Coordinator, Andhra Pradesh & Telangana", org: "IIT Madras BS Program (Kanha House)", location: "Hybrid", dates: "Oct 2024 – Jul 2025", tags: ["lead"],
+      bullets: [
+        "Led learner onboarding, engagement and mentorship events across two states with student leadership teams.",
+        "Worked with stakeholders on communication, outreach and academic support for learners."
+      ]
+    },
+    {
+      role: "Core Team Member, Strategy & Operations", org: "Pragyashal", location: "Remote", dates: "Sep 2024 – Dec 2025", tags: ["lead"],
+      bullets: [
+        "Supported organizational planning and operations and worked with leadership on program execution and community initiatives."
       ]
     }
   ],
   projects: [
     {
-      name: "TradeFlow AI – Automated Bill of Entry Processing", tech: "OCR, LayoutLM, NLP, FastAPI", tags: ["ai", "data"],
+      name: "TradeFlow AI – Automated Bill of Entry Processing", tech: "OCR, LayoutLM, NLP, FastAPI, Next.js", tags: ["ai", "data"],
       bullets: [
-        "Built a document intelligence system using OCR, LayoutLM and NLP to classify and extract data from Bills of Entry, invoices and trade documents.",
-        "Automated the conversion of unstructured customs documents into structured JSON, improving processing speed and accuracy."
+        "Document intelligence system using OCR, LayoutLM and NLP to classify and extract data from Bills of Entry, invoices and trade documents.",
+        "Automated the conversion of unstructured customs documents into validated, structured JSON."
       ]
     },
     {
-      name: "Yaad Karo – Household Reminder App", tech: "Expo, React Native, Cloudflare Workers, AES-256-GCM", tags: ["web"],
+      name: "Yaad Karo – Household Reminder App (live, open source)", tech: "Expo, React Native, Cloudflare Workers, AES-256-GCM", tags: ["web"],
       bullets: [
-        "Shipped a free, private reminder app for Indian households (insurance, licences, recharges, medicines) from one Expo codebase for Android, iOS and the web.",
-        "Added email and calendar alerts, an end-to-end encrypted family list (AES-256-GCM) and 11 languages, served by Cloudflare Workers."
+        "Designed, built and launched a free reminder app for Indian households from one codebase for Android, iOS and the web.",
+        "Email and calendar alerts, an end-to-end encrypted family list, light and dark mode and 11 languages."
       ]
     },
     {
-      name: "AlignIQ – Posture Screening & Physio Care (upcoming)", tech: "Pose Estimation, LLMs, Next.js, Vercel", tags: ["ai", "web"],
+      name: "AlignIQ – Posture Screening & Physio Care (in development)", tech: "Pose Estimation, LLM intake, Next.js, Vercel", tags: ["ai", "web"],
       bullets: [
-        "Building a posture screening platform that combines phone-based pose estimation, at-home tests and an LLM intake conversation with doctor review and video consults."
+        "Healthcare platform with phone-based pose analysis, at-home tests, an AI intake conversation, doctor review and video consults."
       ]
     },
     {
-      name: "TechGro-Mart – Grocery Management Platform", tech: "Full-stack, RBAC", tags: ["web"],
+      name: "TechGro-Mart – Grocery Management Platform", tech: "Role-based access control", tags: ["web"],
       bullets: [
-        "Built a multi-role grocery platform covering inventory, orders and admin workflows, with role-based access control and real-time stock tracking."
+        "Multi-role grocery platform covering inventory, orders and admin workflows, with real-time stock tracking."
       ]
     }
   ],
@@ -94,19 +98,20 @@ window.RESUME = {
     { degree: "B.Sc. Computer Science", school: "Yogi Vemana University", dates: "2023" }
   ],
   certifications: [
-    "CCAF: Anthropic Claude Certified Architect – Foundations",
-    "AI-102: Microsoft Azure AI Engineer Associate",
-    "DP-100: Microsoft Azure Data Scientist Associate",
-    "AI-900: Microsoft Azure AI Fundamentals",
-    "AZ-900: Microsoft Azure Fundamentals",
+    "Anthropic Claude Certified Architect – Foundations (CCAF)",
+    "Microsoft Azure AI Engineer Associate (AI-102)",
+    "Microsoft Azure Data Scientist Associate (DP-100)",
+    "Azure AI Fundamentals (AI-900)",
+    "Azure Fundamentals (AZ-900)",
     "TensorFlow Developer Certificate",
     "Deep Learning Specialization (Coursera)"
   ],
   achievements: [
-    "Selected for Google ML Bootcamp India",
-    "IEEE conference author (2 publications)",
+    "Selected for Google ML Bootcamp India (2022)",
+    "Microsoft Fabric Hackathon 2026: Special Mention, top 30 of 300+ teams",
+    "WISER Amaravati Quantum Valley: 1 of 3,000 selected for Phase 2",
     "AWS Machine Learning Scholar",
-    "Qualified JEE Main & JEE Advanced",
+    "JEE Main: 96+ percentile; JEE Advanced: rank ~3,000",
     "State-level fencing bronze medalist"
   ],
   languages: "English (Professional), Hindi (Professional), Telugu (Native)"
