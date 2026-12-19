@@ -9,10 +9,24 @@ root.classList.add('js');
 
 /* ---------- static content ---------- */
 const CERTS = [["CCAF","Anthropic Claude Certified Architect, Foundations"],["AI-102","Microsoft Azure AI Engineer Associate"],["DP-100","Microsoft Azure Data Scientist Associate"],["AI-900","Microsoft Azure AI Fundamentals"],["AZ-900","Microsoft Azure Fundamentals"],["TF","TensorFlow Developer Certificate"],["DL","Deep Learning Specialization, Coursera"]];
-const ACH = [["Google","Selected for Google ML Bootcamp India"],["IEEE","Conference author, 2 publications"],["AWS","AWS Machine Learning Scholar"],["JEE","Qualified JEE Main and JEE Advanced"],["Fencing","State-level bronze medalist"]];
-const ICONS = ['<path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/>','<path d="M4 6h10l6 6-6 6H4"/><path d="M4 12h12"/>','<path d="M5 12l4 4 10-10"/>','<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>','<rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/>','<path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-1 9z"/>'];
+const ACH = [["Google","Selected for Google ML Bootcamp India"],["IEEE","Conference author, 2 publications"],["AWS","AWS Machine Learning Scholar"],["JEE","Qualified JEE Main and JEE Advanced"],["Fabric","Microsoft Fabric Hackathon 2026, Special Mention"],["WISER","Phase 2, Amaravati Quantum Valley program"],["Fencing","State-level bronze medalist"]];
+const ICONS = ['<path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/>','<path d="M4 6h10l6 6-6 6H4"/><path d="M4 12h12"/>','<path d="M5 12l4 4 10-10"/>','<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>','<rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/>','<path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-1 9z"/>','<circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(-60 12 12)"/>'];
 $('#certs').innerHTML = CERTS.map(c => `<div class="ci"><b>${esc(c[0])}</b><span>${esc(c[1])}</span></div>`).join('');
 $('#ach').innerHTML = ACH.map(c => `<div class="ci a"><b>${esc(c[0])}</b><span>${esc(c[1])}</span></div>`).join('');
+const YEARS = [
+  ['2022', [['Google ML Bootcamp India, selected',1],['TensorFlow Developer Certificate',1],['Microsoft Azure Fundamentals (AZ-900)'],['Deep Learning Specialization, Coursera']]],
+  ['2023', [['Microsoft Azure AI Fundamentals (AI-900)'],['B.Sc. Computer Science, Yogi Vemana University']]],
+  ['2024', [['Microsoft Azure Data Scientist Associate (DP-100)'],['AI Data Engineer intern, MindGraph'],['IIT Madras regional coordinator, AP & Telangana',1]]],
+  ['2025', [['Microsoft Azure AI Engineer Associate (AI-102)'],['AI Engineer intern, Ominaya: TradeFlow AI'],['WISER Amaravati Quantum Valley: one of 3,000 learners picked for Phase 2',1]]],
+  ['2026', [['Full-time AI Data Engineer & team lead at GeoDisha, training 17+ interns',1],['Microsoft Fabric Hackathon: Special Mention, 30 finalists from 300+ teams',1],['Anthropic Claude Certified Architect, Foundations'],['DevFest Hyderabad: attendee and Logitech-team volunteer'],['Launched Yaad Karo; building AlignIQ',1],['BS Data Science, IIT Madras']]]
+];
+const POSTS = [
+  ['Microsoft Fabric Hackathon 2026','Team Fabric Innovators used Microsoft Fabric and Ontology for cinema-advertising audience targeting, and earned a Special Mention among 30 finalists.','2,291 impressions'],
+  ['From intern to team lead at GeoDisha','A full-time role, ownership of real data engineering work, and guiding a team of interns on data collection, extraction and intelligence.','3,042 impressions'],
+  ['Five years, five certifications','AZ-900 in 2022 to Anthropic’s Claude Certified Architect in 2026: cloud, then ML, then AI engineering, then agentic AI architecture.','508 impressions']
+];
+$('#yrs').innerHTML = YEARS.map(([y, it]) => `<div class="yr rv"><b>${y}</b><ul>${it.map(([t,k]) => `<li${k?' class="k"':''}>${esc(t)}</li>`).join('')}</ul></div>`).join('');
+$('#posts').innerHTML = POSTS.map(([h,p,n]) => `<article class="post card tilt rv"><div class="m"><i>in</i>LinkedIn post</div><h3>${esc(h)}</h3><p>${esc(p)}</p><span class="n">${esc(n)}</span></article>`).join('');
 const mqItems = ["Python","SQL","PostgreSQL","ETL","Data pipelines","spaCy","scikit-learn","TensorFlow","LayoutLM","Hugging Face","OCR","NLP","LLMs","FastAPI","Flask","Next.js","Azure","Docker","Git","Grafana"];
 $('#mq').innerHTML = [...mqItems, ...mqItems].map(s => `<span>${esc(s)}</span>`).join('');
 
@@ -105,7 +119,7 @@ $('#theme').addEventListener('click', e => {
 /* ---------- header, nav, progress ---------- */
 $('#burger').addEventListener('click', () => $('#hdr').classList.toggle('open'));
 $$('#nav a').forEach(a => a.addEventListener('click', () => $('#hdr').classList.remove('open')));
-const secs = ['about','experience','projects','skills','contact'].map(id => document.getElementById(id));
+const secs = ['about','experience','projects','journey','skills','contact'].map(id => document.getElementById(id));
 function onScroll(){
   const h = document.documentElement.scrollHeight - innerHeight;
   $('#prog').style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;

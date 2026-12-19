@@ -194,6 +194,28 @@ nav.main+.tools{margin-inline-start:0}
 .pub h3{font-size:20px;margin:0 0 6px}
 .pub p{font-size:15px}
 
+
+.jr2{background:var(--bg2)}
+.yrs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:44px;position:relative}
+.yrs::before{content:"";position:absolute;left:0;right:0;top:27px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--sky),var(--org))}
+.yr{position:relative;padding-top:64px}
+.yr::before{content:"";position:absolute;top:18px;left:0;width:20px;height:20px;border-radius:50%;background:var(--bg);border:4px solid var(--sky);transition:transform .4s}
+.yr:last-child::before{border-color:var(--org);background:var(--org)}
+.yr:hover::before{transform:scale(1.3)}
+.yr b{position:absolute;top:0;left:30px;font:700 28px/1 var(--fd);color:var(--ink)}
+.yr ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.yr li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:15px;line-height:1.4;transition:transform .3s,border-color .3s}
+.yr li:hover{transform:translateY(-3px);border-color:var(--sky)}
+.yr li.k{border-color:color-mix(in srgb,var(--org) 55%,var(--line))}
+@media(max-width:900px){.yrs{grid-template-columns:minmax(0,1fr);gap:0;padding-inline-start:34px}.yrs::before{left:9px;right:auto;top:6px;bottom:6px;width:3px;height:auto;background:linear-gradient(var(--sky),var(--org))}.yr{padding:0 0 26px}.yr::before{left:-34px;top:2px}.yr b{position:static;display:block;margin-bottom:10px}}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px}
+@media(max-width:900px){.posts{grid-template-columns:minmax(0,1fr)}}
+.post{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.post .m{display:flex;gap:10px;align-items:center;color:var(--mute);font-size:14px}
+.post .m i{width:30px;height:30px;border-radius:8px;background:#0a66c2;color:#fff;display:grid;place-items:center;font:700 14px var(--fd);font-style:normal}
+.post h3{font-size:20px}
+.post p{color:var(--mute);font-size:15.5px}
+.post .n{margin-top:auto;color:var(--orgd);font-weight:600;font-size:14.5px}
 /* skills */
 .skills{background:light-dark(#0b1726,#081120);color:#eaf4fc}
 .skills .sub{color:#9fb4c9}
@@ -266,6 +288,7 @@ main{position:relative;z-index:1}
       <a href="#about" data-i="nAbout">About</a>
       <a href="#experience" data-i="nExp">Experience</a>
       <a href="#projects" data-i="nProj">Projects</a>
+      <a href="#journey" data-i="nJourney">Journey</a>
       <a href="#skills" data-i="nSkills">Skills</a>
       <a href="#contact" data-i="nContact">Contact</a>
     </nav>
@@ -403,6 +426,18 @@ main{position:relative;z-index:1}
       <div class="card pub rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17l5-5 4 3 8-9"/><path d="M15 6h5v5"/></svg></div><div><h3 data-i="pub1">Stock market trend prediction using sentiment analysis</h3><p data-i="pub1d">Sentiment combined with market indicators. Published at IEEE ICDSAAI.</p></div></div>
       <div class="card pub rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19h16M7 15V9m5 6V5m5 10v-4"/></svg></div><div><h3 data-i="pub2">ML-driven stop-loss optimization for NSE</h3><p data-i="pub2d">Regression and classification strategies for stop-loss decisions. Published at IEEE ICMSCI.</p></div></div>
     </div>
+  </div>
+</section>
+
+
+<section class="band jr2" id="journey">
+  <div class="wrap">
+    <div class="rv"><div class="lbl" data-i="nJourney">Journey</div>
+    <h2 data-i="journeyH">Five straight years of learning, building and leading</h2>
+    <p class="sub" data-i="journeyP">From my first Azure certificate in 2022 to launching my own products in 2026, as shared with 3,600+ people on LinkedIn.</p></div>
+    <div class="yrs" id="yrs"></div>
+    <div class="posts" id="posts"></div>
+    <div class="ctas" style="margin-top:28px"><a class="btn sec sm" href="https://www.linkedin.com/in/visist-tallam/recent-activity/all/" target="_blank" rel="noopener"><span data-i="morePosts">Read more on LinkedIn</span></a></div>
   </div>
 </section>
 
