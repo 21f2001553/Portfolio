@@ -122,7 +122,7 @@ $('#theme').addEventListener('click', e => {
 /* ---------- header, nav, progress ---------- */
 $('#burger').addEventListener('click', () => $('#hdr').classList.toggle('open'));
 $$('#nav a').forEach(a => a.addEventListener('click', () => $('#hdr').classList.remove('open')));
-const secs = ['about','experience','projects','journey','skills','contact'].map(id => document.getElementById(id));
+const secs = ['about','experience','projects','journey','beyond','skills','contact'].map(id => document.getElementById(id));
 function onScroll(){
   const h = document.documentElement.scrollHeight - innerHeight;
   $('#prog').style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;

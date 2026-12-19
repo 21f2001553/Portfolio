@@ -286,6 +286,15 @@ main{position:relative;z-index:1}
 .rc i{font:700 13px var(--fd);font-style:normal;padding:6px 10px;border-radius:9px;background:var(--orgd);color:#fff}
 .rc p{color:var(--mute);font-size:15px;margin-bottom:6px}.rc .btn{margin-top:auto}
 .post .st{display:grid;gap:8px;margin:6px 0 4px}.post .st div{display:flex;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font-size:14.5px}.post .st b{font:700 14px var(--fd);color:var(--orgd);min-width:40px}
+.bwg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px}
+.bw{padding:22px;display:flex;flex-direction:column;gap:10px}
+.bw i{align-self:flex-start;font:600 12.5px var(--fd);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:var(--orgd);padding:5px 10px;border:1px solid var(--line);border-radius:999px}
+.bw h3{font-size:19px}.bw p{color:var(--mute);font-size:15px;margin:0}
+.bw.w{grid-column:span 4;background:linear-gradient(120deg,var(--card),color-mix(in srgb,var(--org) 10%,var(--card)))}
+.bw.w h3{font-size:24px}.bw.w p{font-size:16.5px;max-width:70ch}
+@media(max-width:1000px){.bwg{grid-template-columns:repeat(2,minmax(0,1fr))}.bw.w{grid-column:span 2}}
+@media(max-width:560px){.bwg{grid-template-columns:minmax(0,1fr)}.bw.w{grid-column:auto}}
+nav.main a{white-space:nowrap}
 .off{opacity:.55;pointer-events:none}
 </style>
 </head>
@@ -307,6 +316,7 @@ main{position:relative;z-index:1}
       <a href="#experience" data-i="nExp">Experience</a>
       <a href="#projects" data-i="nProj">Projects</a>
       <a href="#journey" data-i="nJourney">Journey</a>
+      <a href="#beyond" data-i="nBy">Beyond</a>
       <a href="#skills" data-i="nSkills">Skills</a>
       <a href="#contact" data-i="nContact">Contact</a>
     </nav>
@@ -461,6 +471,25 @@ main{position:relative;z-index:1}
   </div>
 </section>
 
+<section class="band beyond" id="beyond">
+  <div class="wrap">
+    <div class="rv"><div class="lbl" data-i="nBeyond">Beyond work</div>
+    <h2 data-i="beyondH">Early riser, extrovert, idea machine</h2>
+    <p class="sub" data-i="beyondP">I think fast and I think deep, and I've always had more ideas than time. Now I'm shipping them: Yaad Karo first, AlignIQ next.</p></div>
+    <div class="bwg">
+      <article class="bw card rv"><i>05:00</i><h3>Early mornings, every day</h3><p>I'm an early riser. Mornings are for running, walking and yoga, and evenings often end on a badminton court.</p></article>
+      <article class="bw card rv"><i>En garde</i><h3>State-level fencer</h3><p>Fencing is an Olympic sport, and I competed in it at state level, winning a bronze medal. It taught me to read an opponent and decide in a split second.</p></article>
+      <article class="bw card rv"><i>People</i><h3>I read people, not just books</h3><p>I'm a true extrovert. I'd rather learn someone's story and history than read a novel. That love of people is how I became an IIT Madras regional coordinator.</p></article>
+      <article class="bw card rv"><i>Journeys</i><h3>Solo trips with no fixed plan</h3><p>I take solo spiritual journeys and adventures. I plan very little and trust the path, and somehow it always works out.</p></article>
+      <article class="bw card rv"><i>Roots</i><h3>A childhood of many disciplines</h3><p>As a child I studied Hindi through the Prathamika exams, learned the Bhagavad Gita, trained in abacus and karate, and spent hours painting and drawing.</p></article>
+      <article class="bw card rv"><i>Maker</i><h3>Inventor since I was a kid</h3><p>I built a water alarm from small parts and a working boat from old toys and scrap, and I had a drone on the drawing board. Experimenting is how I learn.</p></article>
+      <article class="bw card rv"><i>On repeat</i><h3>Telugu melodies and sci-fi</h3><p>On the move it's Telugu melodies and 90s hits. For movies, give me science fiction.</p></article>
+      <article class="bw card rv"><i>Next stop</i><h3>Japan&#39;s way of working</h3><p>I&#39;m fascinated by Japanese work culture, its craft, discipline and care for detail, and I plan to explore it up close in the coming years.</p></article>
+      <article class="bw card rv w"><i>The dream</i><h3>Where Dharma meets science</h3><p>My dream is to research the links between Hindu tradition and modern science, from ancient astronomy onward, and decode what each says about the other.</p></article>
+    </div>
+  </div>
+</section>
+
 <section class="band skills" id="skills">
   <div class="wrap">
     <div class="rv"><div class="lbl" data-i="nSkills">Skills</div>
@@ -479,9 +508,9 @@ main{position:relative;z-index:1}
     <h2 data-i="resH">Pick the resume that fits the role</h2>
     <p class="sub" data-i="resP">Three focused versions, each one page and ATS friendly.</p></div>
     <div class="rsg">
-      <article class="rc card rv"><i>AI</i><h3 data-i="r1">AI &amp; Data Engineering</h3><p data-i="r1p">Pipelines, document AI, NLP and LLM work.</p><a class="btn pri sm" href="resumes/Visist_Tallam_Resume_AI_Data.pdf" target="_blank" rel="noopener" download data-dl><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg><span data-i="cta1">Download resume</span></a></article>
+      <article class="rc card rv"><i>AI</i><h3 data-i="r1">AI Data Engineer</h3><p data-i="r1p">Pipelines, document AI, NLP and LLM work.</p><a class="btn pri sm" href="resumes/Visist_Tallam_Resume_AI_Data.pdf" target="_blank" rel="noopener" download data-dl><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg><span data-i="cta1">Download resume</span></a></article>
       <article class="rc card rv"><i>FDE</i><h3 data-i="r2">Forward Deployed Engineer</h3><p data-i="r2p">Customer-facing builds, shipping AI into real workflows.</p><span class="btn sec sm off" data-i="soon">Coming soon</span></article>
-      <article class="rc card rv"><i>SDE</i><h3 data-i="r3">Software &amp; General</h3><p data-i="r3p">Full-stack products, APIs and general engineering roles.</p><span class="btn sec sm off" data-i="soon">Coming soon</span></article>
+      <article class="rc card rv"><i>FS</i><h3 data-i="r3">Full Stack Developer</h3><p data-i="r3p">End-to-end products: Next.js, FastAPI, Flask, databases and APIs.</p><span class="btn sec sm off" data-i="soon">Coming soon</span></article>
     </div>
   </div>
 </section>
